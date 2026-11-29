@@ -532,8 +532,9 @@ window.TL_I18N = {
     "cohort2026.members.eyebrow": "Certified AI Architects",
     "cohort2026.members.title": "Claude Certified Architects",
     "cohort2026.members.lead": "Our first cohort brings together an international community of software architects, engineers, cybersecurity experts, technology leaders, and AI practitioners.",
-    "cohort2026.join.title": "Want to join the next cohort?",
-    "cohort2026.join.body": "Learn more about TechLegion's programs and how to get started on your own CCA-F certification path.",
+    "cohort2026.join.title": "Join the 2027 cohort",
+    "cohort2026.join.body": "Want to become a Claude Certified Architect? Prepare for the CCA-F exam together with the TechLegion community in our 2027 cohort.",
+    "cohort2026.join.cta": "Join the 2027 cohort",
     "cohort2026.nav_label": "2026 Cohort",
 
     /* ---------- About / NASA updated body ---------- */
@@ -1457,8 +1458,9 @@ window.TL_I18N = {
     "cohort2026.members.eyebrow": "Zertifizierte KI-Architekten",
     "cohort2026.members.title": "Claude Certified Architects",
     "cohort2026.members.lead": "Unser erster Jahrgang vereint eine internationale Gemeinschaft von Softwarearchitekten, Ingenieuren, Cybersecurity-Expertinnen und -Experten, Technologieführungskräften und KI-Praktikern.",
-    "cohort2026.join.title": "Willst du beim nächsten Jahrgang dabei sein?",
-    "cohort2026.join.body": "Erfahre mehr über TechLegions Programme und wie du deinen eigenen Weg zur CCA-F-Zertifizierung startest.",
+    "cohort2026.join.title": "Sei beim Jahrgang 2027 dabei",
+    "cohort2026.join.body": "Willst du Claude Certified Architect werden? Bereite dich gemeinsam mit der TechLegion-Community in unserem Jahrgang 2027 auf die CCA-F-Prüfung vor.",
+    "cohort2026.join.cta": "Beim Jahrgang 2027 mitmachen",
     "cohort2026.nav_label": "Jahrgang 2026",
 
     /* ---------- About / NASA updated body ---------- */
@@ -2383,8 +2385,9 @@ window.TL_I18N = {
     "cohort2026.members.eyebrow": "Architectes IA certifiés",
     "cohort2026.members.title": "Claude Certified Architects",
     "cohort2026.members.lead": "Notre première cohorte réunit une communauté internationale d'architectes logiciels, d'ingénieurs, d'experts en cybersécurité, de leaders technologiques et de praticiens de l'IA.",
-    "cohort2026.join.title": "Envie de rejoindre la prochaine cohorte ?",
-    "cohort2026.join.body": "Découvrez les programmes de TechLegion et comment démarrer votre propre parcours de certification CCA-F.",
+    "cohort2026.join.title": "Rejoignez la cohorte 2027",
+    "cohort2026.join.body": "Vous voulez devenir Claude Certified Architect ? Préparez l'examen CCA-F avec la communauté TechLegion dans notre cohorte 2027.",
+    "cohort2026.join.cta": "Rejoindre la cohorte 2027",
     "cohort2026.nav_label": "Cohorte 2026",
 
     /* ---------- About / NASA updated body ---------- */
@@ -3309,8 +3312,9 @@ window.TL_I18N = {
     "cohort2026.members.eyebrow": "Architetti IA certificati",
     "cohort2026.members.title": "Claude Certified Architects",
     "cohort2026.members.lead": "La nostra prima coorte riunisce una comunità internazionale di architetti software, ingegneri, esperti di cybersecurity, leader tecnologici e professionisti dell'IA.",
-    "cohort2026.join.title": "Vuoi unirti alla prossima coorte?",
-    "cohort2026.join.body": "Scopri i programmi di TechLegion e come iniziare il tuo percorso verso la certificazione CCA-F.",
+    "cohort2026.join.title": "Unisciti alla coorte 2027",
+    "cohort2026.join.body": "Vuoi diventare Claude Certified Architect? Preparati all'esame CCA-F insieme alla community TechLegion nella nostra coorte 2027.",
+    "cohort2026.join.cta": "Unisciti alla coorte 2027",
     "cohort2026.nav_label": "Coorte 2026",
 
     /* ---------- About / NASA updated body ---------- */
@@ -4235,8 +4239,9 @@ window.TL_I18N = {
     "cohort2026.members.eyebrow": "Сертифіковані AI-архітектори",
     "cohort2026.members.title": "Claude Certified Architects",
     "cohort2026.members.lead": "Наша перша когорта об'єднує міжнародну спільноту архітекторів програмного забезпечення, інженерів, експертів з кібербезпеки, технологічних лідерів і практиків ШІ.",
-    "cohort2026.join.title": "Хочете приєднатися до наступної когорти?",
-    "cohort2026.join.body": "Дізнайтеся більше про програми TechLegion і як розпочати власний шлях до сертифікації CCA-F.",
+    "cohort2026.join.title": "Приєднуйтеся до когорти 2027",
+    "cohort2026.join.body": "Хочете стати Claude Certified Architect? Готуйтеся до іспиту CCA-F разом зі спільнотою TechLegion у нашій когорті 2027 року.",
+    "cohort2026.join.cta": "Приєднатися до когорти 2027",
     "cohort2026.nav_label": "Когорта 2026",
 
     /* ---------- About / NASA updated body ---------- */
