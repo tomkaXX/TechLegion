@@ -1119,3 +1119,19 @@ section { padding: clamp(3.5rem, 7vw, 6rem) 0; position: relative; }
   .nav-right { gap: 0.45rem; }
   .auth-avatar { width: 32px; height: 32px; }
 }
+
+/* Unread-messages badge on the header avatar (member portal notifications) */
+.auth-badge {
+  position: absolute; top: -4px; right: -6px;
+  min-width: 18px; height: 18px; padding: 0 5px;
+  border-radius: 999px;
+  background: #ff5b6e; color: #fff;
+  font-size: 0.68rem; font-weight: 700; line-height: 18px; text-align: center;
+  border: 2px solid var(--bg, #050816);
+  pointer-events: none;
+}
+.auth-menu-badge {
+  display: inline-block; margin-left: 0.35rem; padding: 0.05rem 0.45rem;
+  border-radius: 999px; background: rgba(255, 91, 110, 0.18); color: #ff8a96;
+  font-size: 0.72rem; font-weight: 600;
+}

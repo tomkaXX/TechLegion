@@ -57,6 +57,38 @@
     .portal-table .row-actions button { padding: 0.35rem 0.7rem; font-size: 0.8rem; border-radius: 6px; cursor: pointer; border: 1px solid var(--border-strong); background: transparent; color: var(--text); }
     .portal-table .row-actions .ok { border-color: rgba(34,197,94,0.6); color: #4ade80; }
     .portal-table .row-actions .no { border-color: rgba(255,91,110,0.6); color: #ff8a96; }
+
+    /* Notifications (messages from admins) */
+    .portal-notify { margin: 0 0 3rem; }
+    .portal-count { display: inline-block; margin-left: 0.5rem; padding: 0.1rem 0.6rem; border-radius: 999px; background: #ff5b6e; color: #fff; font-size: 0.8rem; font-weight: 700; vertical-align: middle; }
+    .portal-messages { display: flex; flex-direction: column; gap: 1rem; }
+    .portal-msg.is-new { border-color: var(--accent); box-shadow: var(--shadow-glow); }
+    .portal-msg h3 { margin: 0.35rem 0 0.5rem; }
+    .portal-msg-meta { display: flex; gap: 0.6rem; align-items: center; color: var(--text-muted); font-size: 0.8rem; }
+    .portal-new { background: rgba(77,139,255,0.2); color: var(--accent-glow); border: 1px solid var(--accent); border-radius: 999px; padding: 0.1rem 0.55rem; font-weight: 700; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; }
+    .portal-msg-when { color: var(--accent-glow); font-weight: 600; font-size: 0.95rem; margin-bottom: 0.75rem; }
+    .portal-msg-body { color: var(--text-dim); font-size: 0.95rem; line-height: 1.65; }
+    .portal-msg-body a { word-break: break-all; }
+    .portal-msg .portal-actions { margin-top: 1rem; display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .portal-msg .portal-actions .btn { padding: 0.5rem 1rem; font-size: 0.88rem; }
+    .portal-rsvp { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+    .portal-rsvp > span { color: var(--text); font-weight: 600; margin-right: 0.25rem; }
+    .portal-rsvp button { padding: 0.45rem 0.9rem; border-radius: 8px; cursor: pointer; border: 1px solid var(--border-strong); background: transparent; color: var(--text); font-size: 0.88rem; }
+    .portal-rsvp button[data-rsvp="yes"].active { background: rgba(34,197,94,0.18); border-color: rgba(34,197,94,0.7); color: #4ade80; }
+    .portal-rsvp button[data-rsvp="no"].active { background: rgba(255,91,110,0.15); border-color: rgba(255,91,110,0.7); color: #ff8a96; }
+    .portal-note-form { margin-top: 1rem; }
+    .portal-note-form label small { color: var(--text-muted); font-weight: 400; }
+    .portal-note-form .btn { margin-top: 0.6rem; padding: 0.45rem 0.9rem; font-size: 0.85rem; width: auto; }
+    .portal-note-form .form-group textarea { min-height: 72px; }
+    .portal-count[hidden] { display: none; }
+    .portal-check { display: flex; align-items: center; gap: 0.5rem; margin: 0.25rem 0 1.25rem; font-size: 0.92rem; color: var(--text-dim); cursor: pointer; }
+    .portal-stats { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.75rem 0; }
+    .portal-stats span { padding: 0.3rem 0.75rem; border-radius: 999px; border: 1px solid var(--border); font-size: 0.85rem; color: var(--text-dim); }
+    .portal-stats strong { color: var(--white); }
+    .portal-msg details { margin-top: 0.5rem; }
+    .portal-msg summary { cursor: pointer; color: var(--accent-glow); font-size: 0.9rem; margin-bottom: 0.75rem; }
+    .portal-msg .portal-table-wrap { border: 1px solid var(--border); border-radius: 10px; }
+    .portal-table td.portal-note-cell { white-space: pre-wrap; min-width: 180px; max-width: 360px; color: var(--text-dim); }
   </style>
 </head>
 <body>
@@ -96,7 +128,7 @@
       <div class="section-head fade-in">
         <span class="eyebrow">Members</span>
         <h1>Member portal</h1>
-        <p>Your TechLegion profile, membership status, events, volunteer opportunities and community resources.</p>
+        <p>Your TechLegion notifications, profile, membership status, events, volunteer opportunities and community resources.</p>
       </div>
     </div>
   </section>
@@ -159,6 +191,12 @@
 
       <!-- Approved: dashboard -->
       <div class="portal-state" data-state="approved" hidden>
+        <!-- Notifications: messages from admins to all members -->
+        <div class="portal-section portal-notify">
+          <h2>🔔 Notifications <span class="portal-count" data-unread hidden></span></h2>
+          <div class="portal-messages" data-messages><p class="portal-empty">Loading…</p></div>
+        </div>
+
         <div class="grid grid-2 portal-top">
           <!-- Profile -->
           <div class="card">
@@ -256,6 +294,43 @@
               <button type="submit" class="btn btn-primary">Add to portal</button>
             </form>
           </div>
+
+          <h2 style="margin-top:2.5rem;">🛡️ Admin — messages to members</h2>
+          <div class="card">
+            <form id="msg-form" class="form" novalidate>
+              <div class="form-group">
+                <label>Title *</label>
+                <input type="text" name="title" required maxlength="140" />
+              </div>
+              <div class="form-group">
+                <label>Message *</label>
+                <textarea name="body" rows="5" required maxlength="4000"></textarea>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Event date (optional)</label>
+                  <input type="date" name="date" />
+                </div>
+                <div class="form-group">
+                  <label>Link (optional, e.g. Google Meet)</label>
+                  <input type="url" name="url" maxlength="300" placeholder="https://meet.google.com/…" />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Start (Zurich time)</label>
+                  <input type="time" name="start" />
+                </div>
+                <div class="form-group">
+                  <label>End (Zurich time)</label>
+                  <input type="time" name="end" />
+                </div>
+              </div>
+              <label class="portal-check"><input type="checkbox" name="rsvp" checked /> Ask members to confirm whether they will attend</label>
+              <button type="submit" class="btn btn-primary">Send to all members</button>
+            </form>
+          </div>
+          <div class="portal-messages" data-admin-messages style="margin-top:1.5rem;"></div>
         </div>
       </div>
 
@@ -438,6 +513,270 @@
       loadMembers();
     }
 
+    /* ---------- Messages from admins (notifications) ---------- */
+    var TZ = 'Europe/Zurich';
+    var messages = [];
+    var myReceipts = {};
+    var viewObserver = null;
+
+    function fmtDateTime(v) {
+      if (!v) return '';
+      var d = v.toDate ? v.toDate() : new Date(v);
+      return isNaN(d) ? '' : d.toLocaleString(undefined, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+    }
+    function linkify(text) {
+      return esc(text)
+        .replace(/https?:\/\/[^\s<]*[^\s<.,;:!?)]/g, function (u) {
+          return '<a href="' + u + '" target="_blank" rel="noopener">' + u + '</a>';
+        })
+        .replace(/\n/g, '<br>');
+    }
+    // Event date/time are stored as Zurich wall-clock values (date "2027-01-29", start "18:00")
+    function fmtWhen(m) {
+      if (!m.date) return '';
+      var d = new Date(m.date + 'T12:00:00Z');
+      if (isNaN(d)) return '';
+      var day = d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+      if (!m.start) return day;
+      return day + ' · ' + m.start + (m.end ? '–' + m.end : '') + ' (Zurich time)';
+    }
+    function plusHour(t) { var h = Math.min(23, parseInt(t.slice(0, 2), 10) + 1); return (h < 10 ? '0' : '') + h + t.slice(2); }
+    function calUrl(m) {
+      if (!m.date || !m.start) return '';
+      var d = m.date.replace(/-/g, '');
+      var s = m.start.replace(':', '') + '00';
+      var e = (m.end || plusHour(m.start)).replace(':', '') + '00';
+      return 'https://calendar.google.com/calendar/render?action=TEMPLATE' +
+        '&text=' + encodeURIComponent(m.title || '') +
+        '&dates=' + d + 'T' + s + '/' + d + 'T' + e +
+        '&ctz=' + encodeURIComponent(m.tz || TZ) +
+        (m.url ? '&location=' + encodeURIComponent(m.url) : '') +
+        '&details=' + encodeURIComponent((m.body || '') + (m.url ? '\n\n' + m.url : ''));
+    }
+
+    async function loadMessages(isAdmin) {
+      var A = window.TLAuth, fs = A.fs, uid = A.state.user.uid;
+      var box = document.querySelector('[data-messages]');
+      messages = [];
+      try {
+        var snap = await fs.getDocs(fs.query(fs.collection(A.db, 'messages'), fs.orderBy('createdAt', 'desc'), fs.limit(30)));
+        snap.forEach(function (d) { messages.push(Object.assign({ id: d.id }, d.data())); });
+      } catch (e) {
+        console.error(e);
+        box.innerHTML = '<p class="portal-empty">Could not load notifications.</p>';
+        return;
+      }
+      await Promise.all(messages.map(async function (m) {
+        try {
+          var r = await fs.getDoc(fs.doc(A.db, 'messages', m.id, 'receipts', uid));
+          myReceipts[m.id] = r.exists() ? r.data() : null;
+        } catch (e) { myReceipts[m.id] = null; }
+      }));
+      renderMessages();
+      if (isAdmin) loadAdminMessages();
+    }
+
+    function updateUnread() {
+      var n = messages.filter(function (m) { var r = myReceipts[m.id]; return !(r && r.viewedAt); }).length;
+      var el = document.querySelector('[data-unread]');
+      if (el) { el.hidden = !n; el.textContent = n + ' new'; }
+      if (window.TLAuth && window.TLAuth.setUnread) window.TLAuth.setUnread(n);
+    }
+
+    // Writes the member's own receipt; the first write also records when they viewed the message.
+    async function saveReceipt(mid, patch) {
+      var A = window.TLAuth, fs = A.fs, u = A.state.user, mem = A.state.member || {};
+      var prev = myReceipts[mid] || {};
+      var data = Object.assign({
+        uid: u.uid,
+        name: String(mem.displayName || u.displayName || '').slice(0, 200),
+        email: u.email || ''
+      }, patch);
+      if (!prev.viewedAt) data.viewedAt = fs.serverTimestamp();
+      await fs.setDoc(fs.doc(A.db, 'messages', mid, 'receipts', u.uid), data, { merge: true });
+      myReceipts[mid] = Object.assign({}, prev, data, prev.viewedAt ? {} : { viewedAt: new Date() });
+      updateUnread();
+    }
+
+    function renderMessages() {
+      var box = document.querySelector('[data-messages]');
+      if (viewObserver) viewObserver.disconnect();
+      if (!messages.length) {
+        box.innerHTML = '<p class="portal-empty">No notifications yet.</p>';
+        updateUnread();
+        return;
+      }
+      box.innerHTML = messages.map(function (m) {
+        var r = myReceipts[m.id] || {};
+        var isNew = !r.viewedAt;
+        var url = safeUrl(m.url);
+        var cal = calUrl(m);
+        var when = fmtWhen(m);
+        return '<article class="card portal-msg' + (isNew ? ' is-new' : '') + '" data-mid="' + esc(m.id) + '">' +
+          '<div class="portal-msg-meta">' + (isNew ? '<span class="portal-new">New</span>' : '') +
+            '<span>' + esc(fmtDate(m.createdAt)) + (m.createdByName ? ' · ' + esc(m.createdByName) : '') + '</span></div>' +
+          '<h3>' + esc(m.title) + '</h3>' +
+          (when ? '<div class="portal-msg-when">📅 ' + esc(when) + '</div>' : '') +
+          (m.body ? '<div class="portal-msg-body">' + linkify(m.body) + '</div>' : '') +
+          ((url || cal) ? '<div class="portal-actions">' +
+            (url ? '<a class="btn btn-primary" href="' + esc(url) + '" target="_blank" rel="noopener">' +
+              (/meet\.google\.com/i.test(url) ? 'Join Google Meet ↗' : 'Open link ↗') + '</a>' : '') +
+            (cal ? '<a class="btn btn-ghost" href="' + esc(cal) + '" target="_blank" rel="noopener">Add to Google Calendar</a>' : '') +
+          '</div>' : '') +
+          (m.rsvp ? '<div class="portal-rsvp"><span>Will you attend?</span>' +
+            '<button type="button" data-rsvp="yes"' + (r.rsvp === 'yes' ? ' class="active"' : '') + '>✓ Yes, I will attend</button>' +
+            '<button type="button" data-rsvp="no"' + (r.rsvp === 'no' ? ' class="active"' : '') + '>✗ No, I can\'t attend</button>' +
+          '</div>' : '') +
+          '<form class="form portal-note-form" novalidate><div class="form-group">' +
+            '<label>Note for the organizers <small>— only TechLegion admins can see it</small></label>' +
+            '<textarea name="note" rows="2" maxlength="1000" placeholder="Questions, topics you would like to raise, …">' + esc(r.note || '') + '</textarea>' +
+          '</div><button type="submit" class="btn btn-ghost">Save note</button><span class="portal-saved" hidden>✓ Saved</span></form>' +
+        '</article>';
+      }).join('');
+
+      box.querySelectorAll('.portal-msg').forEach(function (card) {
+        var mid = card.getAttribute('data-mid');
+        card.querySelectorAll('[data-rsvp]').forEach(function (b) {
+          b.addEventListener('click', async function () {
+            try {
+              await saveReceipt(mid, { rsvp: b.getAttribute('data-rsvp'), rsvpAt: window.TLAuth.fs.serverTimestamp() });
+              card.querySelectorAll('[data-rsvp]').forEach(function (x) { x.classList.toggle('active', x === b); });
+            } catch (e) { console.error(e); alert('Could not save your answer. Please try again.'); }
+          });
+        });
+        var f = card.querySelector('.portal-note-form');
+        f.addEventListener('submit', async function (e) {
+          e.preventDefault();
+          try {
+            await saveReceipt(mid, { note: f.elements['note'].value.trim().slice(0, 1000), noteAt: window.TLAuth.fs.serverTimestamp() });
+            var ok = f.querySelector('.portal-saved'); ok.hidden = false; setTimeout(function () { ok.hidden = true; }, 2500);
+          } catch (err) { console.error(err); alert('Could not save your note. Please try again.'); }
+        });
+      });
+
+      // A message counts as "viewed" once it has actually been on screen
+      var markViewed = function (mid) {
+        var r = myReceipts[mid];
+        if (!(r && r.viewedAt)) saveReceipt(mid, {}).catch(function (e) { console.error(e); });
+      };
+      if ('IntersectionObserver' in window) {
+        viewObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (!en.isIntersecting) return;
+            viewObserver.unobserve(en.target);
+            markViewed(en.target.getAttribute('data-mid'));
+          });
+        }, { threshold: 0.25 });
+        box.querySelectorAll('.portal-msg.is-new').forEach(function (el) { viewObserver.observe(el); });
+      } else {
+        messages.forEach(function (m) { markViewed(m.id); });
+      }
+      updateUnread();
+    }
+
+    /* ---------- Admin: who viewed / responded ---------- */
+    async function loadAdminMessages() {
+      var A = window.TLAuth, fs = A.fs;
+      var box = document.querySelector('[data-admin-messages]');
+      if (!messages.length) { box.innerHTML = '<p class="portal-empty">No messages sent yet.</p>'; return; }
+      box.innerHTML = '<p class="portal-empty">Loading responses…</p>';
+      var members = [];
+      try {
+        var ms = await fs.getDocs(fs.collection(A.db, 'members'));
+        ms.forEach(function (d) { var x = d.data(); if (x.status === 'approved') members.push(Object.assign({ id: d.id }, x)); });
+      } catch (e) { console.error(e); }
+      var receipts = {};
+      await Promise.all(messages.map(async function (m) {
+        receipts[m.id] = {};
+        try {
+          var rs = await fs.getDocs(fs.collection(A.db, 'messages', m.id, 'receipts'));
+          rs.forEach(function (d) { receipts[m.id][d.id] = d.data(); });
+        } catch (e) { console.error(e); }
+      }));
+
+      box.innerHTML = messages.map(function (m) {
+        var rec = receipts[m.id];
+        var people = {};
+        members.forEach(function (p) { people[p.id] = { name: p.displayName || '', email: p.email || '' }; });
+        Object.keys(rec).forEach(function (uid) { if (!people[uid]) people[uid] = { name: rec[uid].name || '', email: rec[uid].email || '' }; });
+        var rows = Object.keys(people).map(function (uid) { return { name: people[uid].name, email: people[uid].email, r: rec[uid] || {} }; });
+        var total = rows.length;
+        var viewed = rows.filter(function (x) { return x.r.viewedAt; }).length;
+        var yes = rows.filter(function (x) { return x.r.rsvp === 'yes'; }).length;
+        var no = rows.filter(function (x) { return x.r.rsvp === 'no'; }).length;
+        var notes = rows.filter(function (x) { return x.r.note; }).length;
+        var rank = function (x) { return x.r.rsvp === 'yes' ? 0 : x.r.rsvp === 'no' ? 1 : x.r.viewedAt ? 2 : 3; };
+        rows.sort(function (a, b) { return rank(a) - rank(b) || String(a.name || a.email).localeCompare(String(b.name || b.email)); });
+        var when = fmtWhen(m);
+        return '<article class="card portal-msg" data-mid="' + esc(m.id) + '">' +
+          '<div class="portal-msg-meta"><span>Sent ' + esc(fmtDate(m.createdAt)) + (m.createdByName ? ' by ' + esc(m.createdByName) : '') + '</span></div>' +
+          '<h3>' + esc(m.title) + '</h3>' +
+          (when ? '<div class="portal-msg-when">📅 ' + esc(when) + '</div>' : '') +
+          '<div class="portal-stats">' +
+            '<span>👁 Viewed <strong>' + viewed + '</strong> of ' + total + '</span>' +
+            (m.rsvp ? '<span>✓ Attending <strong>' + yes + '</strong></span>' +
+                      '<span>✗ Not attending <strong>' + no + '</strong></span>' +
+                      '<span>No answer <strong>' + (total - yes - no) + '</strong></span>' : '') +
+            '<span>📝 Notes <strong>' + notes + '</strong></span>' +
+          '</div>' +
+          '<details><summary>Show who viewed and responded</summary>' +
+            '<div class="portal-table-wrap"><table class="portal-table"><thead><tr><th>Member</th><th>Viewed</th>' +
+            (m.rsvp ? '<th>Attending?</th>' : '') + '<th>Note</th></tr></thead><tbody>' +
+            rows.map(function (x) {
+              return '<tr><td><strong>' + esc(x.name || '—') + '</strong><small>' + esc(x.email) + '</small></td>' +
+                '<td>' + (x.r.viewedAt ? esc(fmtDateTime(x.r.viewedAt)) : '<small>Not yet</small>') + '</td>' +
+                (m.rsvp ? '<td>' + (x.r.rsvp === 'yes' ? '<span class="auth-status auth-status--approved">Yes</span>'
+                                  : x.r.rsvp === 'no' ? '<span class="auth-status auth-status--rejected">No</span>'
+                                  : '<small>—</small>') + '</td>' : '') +
+                '<td class="portal-note-cell">' + (x.r.note ? esc(x.r.note) : '<small>—</small>') + '</td></tr>';
+            }).join('') +
+            '</tbody></table></div></details>' +
+          '<div class="portal-actions"><button type="button" class="btn btn-outline" data-del-msg>Delete message</button></div>' +
+        '</article>';
+      }).join('');
+
+      box.querySelectorAll('[data-del-msg]').forEach(function (b) {
+        b.addEventListener('click', async function () {
+          var mid = b.closest('.portal-msg').getAttribute('data-mid');
+          if (!confirm('Delete this message for all members? Their answers and notes will be deleted too.')) return;
+          try {
+            var rs = await fs.getDocs(fs.collection(A.db, 'messages', mid, 'receipts'));
+            await Promise.all(rs.docs.map(function (d) { return fs.deleteDoc(d.ref); }));
+            await fs.deleteDoc(fs.doc(A.db, 'messages', mid));
+          } catch (e) { console.error(e); alert('Could not delete the message.'); }
+          loadMessages(true);
+        });
+      });
+    }
+
+    function setupMessageForm() {
+      var A = window.TLAuth, fs = A.fs;
+      var mf = document.getElementById('msg-form');
+      mf.onsubmit = async function (e) {
+        e.preventDefault();
+        var el = mf.elements;
+        var title = el['title'].value.trim();
+        var body = el['body'].value.trim();
+        var url = el['url'].value.trim();
+        if (!title || !body) { alert('Please fill in the title and the message.'); return; }
+        if (url && !safeUrl(url)) { alert('Link must start with https://'); return; }
+        if (!confirm('Send "' + title + '" to all members?')) return;
+        try {
+          await fs.addDoc(fs.collection(A.db, 'messages'), {
+            title: title, body: body, url: url,
+            date: el['date'].value || '', start: el['start'].value || '', end: el['end'].value || '', tz: TZ,
+            rsvp: !!el['rsvp'].checked,
+            createdAt: fs.serverTimestamp(),
+            createdBy: A.state.user.uid,
+            createdByName: (A.state.member && A.state.member.displayName) || A.state.user.displayName || ''
+          });
+          mf.reset();
+          el['rsvp'].checked = true;
+          loadMessages(true);
+        } catch (err) { console.error(err); alert('Could not send the message.'); }
+      };
+    }
+
     function setupOnce(isAdmin) {
       var A = window.TLAuth, fs = A.fs;
       var pf = document.getElementById('profile-form');
@@ -482,6 +821,7 @@
           loadItems(true);
         } catch (err) { console.error(err); alert('Could not add item.'); }
       };
+      setupMessageForm();
       loadMembers();
     }
 
@@ -498,6 +838,7 @@
       loadedFor = s.user.uid;
       var isAdmin = s.member.role === 'admin';
       setupOnce(isAdmin);
+      loadMessages(isAdmin);
       loadItems(isAdmin);
     }
 

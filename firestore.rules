@@ -8,6 +8,10 @@
 //                  role:   member | organizer | admin
 //   portal/{id}    events, volunteer opportunities, resources
 //                  (only visible to approved members)
+//   messages/{id}  announcements from admins to all approved members
+//     receipts/{uid}  one per member: viewedAt, rsvp (yes|no), note
+//                     written only by that member; readable by admins
+//                     (and by the member themself)
 // =========================================================================
 rules_version = '2';
 service cloud.firestore {
@@ -53,6 +57,29 @@ service cloud.firestore {
     match /portal/{id} {
       allow read: if isApproved();
       allow write: if isAdmin();
+    }
+
+    match /messages/{mid} {
+      allow read: if isApproved();
+      allow write: if isAdmin();
+
+      // Read receipts, attendance answers and notes. Other members never see them.
+      match /receipts/{uid} {
+        allow read: if isAdmin() || (isApproved() && request.auth.uid == uid);
+        allow create, update: if isApproved()
+          && request.auth.uid == uid
+          && exists(/databases/$(database)/documents/messages/$(mid))
+          && request.resource.data.keys().hasOnly(
+               ['uid', 'name', 'email', 'viewedAt', 'rsvp', 'rsvpAt', 'note', 'noteAt'])
+          && request.resource.data.uid == uid
+          && request.resource.data.email == request.auth.token.email
+          && (!('name' in request.resource.data)
+              || (request.resource.data.name is string && request.resource.data.name.size() <= 200))
+          && (!('rsvp' in request.resource.data) || request.resource.data.rsvp in ['yes', 'no'])
+          && (!('note' in request.resource.data)
+              || (request.resource.data.note is string && request.resource.data.note.size() <= 1000));
+        allow delete: if isAdmin();
+      }
     }
 
     // Everything else is closed.

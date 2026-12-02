@@ -51,6 +51,17 @@ hosting the site.
   **Admin — portal content**. Because they are loaded from Firestore and the rules only allow
   approved members to read them, they are truly members-only (unlike text written into the HTML,
   which anyone can see in the page source).
+- **Messages / notifications.** Admins post a message in **Admin — messages to members**
+  (title, text, optional event date + start/end in Zurich time, optional link such as Google Meet,
+  optional "confirm attendance"). Every approved member sees it at the top of the portal under
+  **🔔 Notifications**; unread messages also show a red badge on the header avatar on every page.
+  - Stored in `messages/{id}`; each member's answer is `messages/{id}/receipts/{uid}` with
+    `viewedAt` (set when the message has been on screen), `rsvp` (`yes`/`no`) and `note`.
+  - Members can write only their own receipt. Receipts (answers and notes) are readable by admins
+    only (and by the member who wrote them) — other members never see them.
+  - Admins see per message: viewed X of N members, attending / not attending / no answer, notes,
+    and a table of who viewed and what they answered. Deleting a message also deletes its receipts.
+  - **After changing `firestore.rules`, paste them again in Firebase console → Firestore → Rules → Publish.**
 
 ## Notes
 
