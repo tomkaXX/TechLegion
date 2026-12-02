@@ -34,6 +34,10 @@
     body section { padding: clamp(1.5rem, 3vw, 2.5rem) 0; }
     .section-head { margin-bottom: 1.25rem; }
 
+    /* Hero -> member grid gap halved (was hero bottom padding + 1.25rem + grid top padding) */
+    body section.cohort-hero { padding-bottom: 0; }
+    .cohort-hero .section-head { margin-bottom: 0.625rem; }
+
     /* 3-stat row (site's .stats component is a 4-col grid; this page only has 3 figures) */
     .cohort-stats {
       display: grid;
@@ -128,7 +132,7 @@
     </div>
   </header>
 
-  <section style="padding-top: 4rem; position: relative; overflow: hidden;">
+  <section class="cohort-hero" style="padding-top: 4rem; position: relative; overflow: hidden;">
     <div class="hero-shape s1"></div>
     <div class="hero-shape s2"></div>
     <div class="container" style="position: relative;">
@@ -174,6 +178,7 @@
           <p>Software Engineer by nature. Java, distributed systems, cloud platforms, and AI-assisted development.</p>
           <div class="location">Washington DC-Baltimore Area</div>
           <span class="cert-badge">✓ CCA-F Certified</span>
+          <span class="cert-badge">✓ CCA-P Certified</span>
           <div class="social">
             <a href="https://www.linkedin.com/in/yfuksenko/" target="_blank" rel="noopener" aria-label="LinkedIn — Yuriy Fuksenko">in</a>
           </div>
@@ -295,6 +300,7 @@
           <p>Microsoft 365 &amp; AI. Governance &amp; IT Transformation. Anthropic Certified Architect.</p>
           <div class="location">Lausanne Metropolitan Area, Switzerland</div>
           <span class="cert-badge">✓ CCA-F Certified</span>
+          <span class="cert-badge">✓ CCA-P Certified</span>
           <div class="social">
             <a href="https://www.linkedin.com/in/myriamspitz/" target="_blank" rel="noopener" aria-label="LinkedIn — Myriam Spitz Mooser">in</a>
           </div>
@@ -331,6 +337,7 @@
           <p>XR, Automation &amp; AI Agents, GenAI Audio.</p>
           <div class="location">New York, United States</div>
           <span class="cert-badge">✓ CCA-F Certified</span>
+          <span class="cert-badge">✓ CCA-P Certified</span>
           <div class="social">
             <a href="https://www.linkedin.com/in/mattzimak/" target="_blank" rel="noopener" aria-label="LinkedIn — Matt Zimak">in</a>
           </div>
@@ -367,6 +374,7 @@
           <p>Cloud transformations On-prem &amp; hybrid infrastructures</p>
           <div class="location">Spain</div>
           <span class="cert-badge">✓ CCA-F Certified</span>
+          <span class="cert-badge">✓ CCA-P Certified</span>
           <div class="social">
             <a href="https://www.linkedin.com/in/philippe-le-gal/" target="_blank" rel="noopener" aria-label="LinkedIn — Philippe Le Gal">in</a>
           </div>
